@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <item>
+        <id>1</id>
+        <ad>Ahmet Yılmaz</ad>
+        <yas>25</yas>
+        <sehir>İstanbul</sehir>
+        <meslek>Mühendis</meslek>
+    </item>
+    <item>
+        <id>2</id>
+        <ad>Ayşe Demir</ad>
+        <yas>30</yas>
+        <sehir>Ankara</sehir>
+        <meslek>Doktor</meslek>
+    </item>
+    <item>
+        <id>3</id>
+        <ad>Mehmet Kaya</ad>
+        <yas>28</yas>
+        <sehir>İzmir</sehir>
+        <meslek>Öğretmen</meslek>
+    </item>
+    <item>
+        <id>4</id>
+        <ad>Fatma Özkan</ad>
+        <yas>35</yas>
+        <sehir>Bursa</sehir>
+        <meslek>Avukat</meslek>
+    </item>
+    <item>
+        <id>5</id>
+        <ad>Ali Çelik</ad>
+        <yas>27</yas>
+        <sehir>Antalya</sehir>
+        <meslek>Mimar</meslek>
+    </item>
+</root> 

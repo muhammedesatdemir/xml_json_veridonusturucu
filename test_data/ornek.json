@@ -1,0 +1,58 @@
+[
+    {
+        "id": 1,
+        "ad": "Ahmet Yılmaz",
+        "yas": 25,
+        "sehir": "İstanbul",
+        "meslek": "Mühendis",
+        "maas": 8500
+    },
+    {
+        "id": 2,
+        "ad": "Ayşe Demir",
+        "yas": 30,
+        "sehir": "Ankara",
+        "meslek": "Doktor",
+        "maas": 12000
+    },
+    {
+        "id": 3,
+        "ad": "Mehmet Kaya",
+        "yas": 28,
+        "sehir": "İzmir",
+        "meslek": "Öğretmen",
+        "maas": 6500
+    },
+    {
+        "id": 4,
+        "ad": "Fatma Özkan",
+        "yas": 35,
+        "sehir": "Bursa",
+        "meslek": "Avukat",
+        "maas": 9500
+    },
+    {
+        "id": 5,
+        "ad": "Ali Çelik",
+        "yas": 27,
+        "sehir": "Antalya",
+        "meslek": "Mimar",
+        "maas": 7800
+    },
+    {
+        "id": 6,
+        "ad": "Zeynep Arslan",
+        "yas": 32,
+        "sehir": "Konya",
+        "meslek": "Hemşire",
+        "maas": 7200
+    },
+    {
+        "id": 7,
+        "ad": "Mustafa Şahin",
+        "yas": 29,
+        "sehir": "Trabzon",
+        "meslek": "Pilot",
+        "maas": 15000
+    }
+] 
