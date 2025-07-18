@@ -123,3 +123,7 @@ python veri_donusturucu.py
 ## Lisans
 
 Bu proje MIT lisansı ile lisanslanmıştır. 
+
+## İletişim
+- ai@iletisim.gov.tr
+- demirmuhammedesat@gmail.com
