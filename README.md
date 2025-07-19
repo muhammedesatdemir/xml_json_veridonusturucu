@@ -1,48 +1,63 @@
 # XML/JSON Veri Dönüştürücü
 
-Bu uygulama, XML veya JSON formatındaki dosyaları CSV veya Excel (XLSX) formatına dönüştürmek için kullanılan bir Tkinter tabanlı grafik kullanıcı arayüzü uygulamasıdır.
+Bu proje, yapısal veri formatları olan XML ve JSON dosyalarını, daha yaygın kullanılan CSV ve Excel (XLSX) formatlarına dönüştürmek için geliştirilmiş bir masaüstü uygulamasıdır. Kullanıcı dostu bir arayüz (GUI) sayesinde teknik bilgisi olmayan kullanıcıların bile kolayca veri dönüşümü yapabilmesini hedefler.
 
-## Özellikler
+---
 
-- XML dosyalarını CSV veya Excel formatına dönüştürme
-- JSON dosyalarını CSV veya Excel formatına dönüştürme
-- Kullanıcı dostu grafik arayüz
-- Hata yönetimi ve kullanıcı geri bildirimi
-- Dosya formatı doğrulama
-- Türkçe karakter desteği (Excel için doğrudan, CSV için UTF-8 BOM ile)
+## Projenin Amacı
 
-## Kurulum
+Bu aracın temel amacı, farklı sistemler arasında veri alışverişi yaparken karşılaşılan format uyumsuzluğu sorununu çözmektir. Özellikle kamu kurumları veya farklı departmanlar arasında veri paylaşımı yapılırken, bir sistemin ürettiği XML veya JSON çıktısını, Excel gibi ofis programlarında analiz etmek veya başka bir sisteme CSV olarak aktarmak gerekebilir. Bu dönüştürücü, bu süreci otomatikleştirerek zaman kazandırır ve manuel hataları önler.
 
-1. Gerekli kütüphaneleri yükleyin:
-```bash
-pip install -r requirements.txt
-```
+---
 
-2. Uygulamayı çalıştırın:
-```bash
-python veri_donusturucu.py
-```
 
-## Kullanım Adımları
+## Temel Özellikler
 
-1. **Kaynak Dosya Seç:** "Kaynak Dosya Seç" butonuna tıklayın ve dönüştürmek istediğiniz XML veya JSON dosyasını seçin.
-2. **Format Seçimi:** Kaynak ve hedef formatları seçin (XML/JSON → CSV/Excel).
-3. **Hedef Dosya Kaydet:** "Hedef Dosya Kaydet" butonuna tıklayın ve çıktı dosyasının konumunu belirleyin.
-4. **Dönüştür:** "Dönüştür" butonuna tıklayarak dönüşümü başlatın. Durum mesajını ekranda görebilirsiniz.
+- **Format Desteği:** XML ve JSON kaynak dosyalarını CSV ve Excel (XLSX) hedeflerine dönüştürür.
+- **Dinamik Alan Tespiti:** XML ve JSON dosyalarındaki tüm veri alanlarını (sütunları) otomatik olarak algılar ve tabloya ekler. Eksik alanlar boş bırakılır.
+- **Kullanıcı Dostu Arayüz:** Tkinter ile oluşturulmuş basit ve anlaşılır bir grafik arayüze sahiptir.
+- **Otomatik Format Algılama:** Seçilen dosyanın uzantısına (.xml veya .json) göre kaynak formatı otomatik olarak ayarlar.
+- **Hata Yönetimi:** Geçersiz dosya formatı, boş dosya veya eksik seçim gibi durumlarda kullanıcıyı bilgilendirir.
+- **Türkçe Karakter Desteği:** Çıktı dosyalarında (özellikle Excel) Türkçe karakterlerin doğru görüntülenmesini sağlar.
 
-## Desteklenen Formatlar
+---
 
-### Kaynak Formatlar
-- **XML:** `<root><item><field1>value</field1></item></root>` veya benzeri yapılar (veri etiketi dinamik olarak algılanır)
-- **JSON:** Liste içinde dictionary'ler (örn. `[ {"field1": "val"}, ... ]`)
+## Kurulum ve Çalıştırma
 
-### Hedef Formatlar
-- **CSV:** UTF-8 BOM ile kaydedilir, Excel'de Türkçe karakterler doğru görünür.
-- **Excel (XLSX):** Modern Excel formatı, sütun başlıkları otomatik eklenir.
+1.  **Depoyu Klonlayın:**
+    ```bash
+    git clone https://ciblab.dev/muhammedesat_demir/xml-json_veridonusturucu.git
+    cd xml-json_veridonusturucu
+    ```
 
-## Örnek Dosya Yapıları
+2.  **Gerekli Kütüphaneleri Yükleyin:**
+    Projenin ihtiyaç duyduğu kütüphaneleri `requirements.txt` dosyasını kullanarak yükleyin.
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+3.  **Uygulamayı Çalıştırın:**
+    ```bash
+    python veri_donusturucu.py
+    ```
+
+---
+
+## Nasıl Kullanılır?
+
+1.  **Kaynak Dosyayı Seçin:** "Kaynak Dosya Seç" butonuna tıklayarak dönüştürmek istediğiniz `.xml` veya `.json` uzantılı dosyayı seçin.
+2.  **Hedef Formatı Belirleyin:** Hangi formata (`CSV` veya `Excel`) dönüştürmek istediğinizi seçin.
+3.  **Hedef Dosyayı Kaydedin:** "Hedef Dosya Kaydet" butonuna tıklayarak dönüştürülmüş verinin nereye ve hangi isimle kaydedileceğini belirtin.
+4.  **Dönüştürün:** "Dönüştür" butonuna basarak işlemi başlatın. İşlem durumu arayüzdeki mesaj alanında görüntülenecektir.
+
+---
+
+## Desteklenen Veri Yapıları
+
+Dönüştürücünün doğru çalışması için kaynak dosyalarınızın aşağıdaki gibi yapılandırılmış olması beklenir:
 
 ### XML Örneği
+Veri kayıtları bir kök etiket altında listelenmelidir. Kayıt etiketi (`<evrak>`) dinamik olarak algılanır.
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <evraklar>
@@ -60,6 +75,7 @@ python veri_donusturucu.py
 ```
 
 ### JSON Örneği
+Veri, bir dizi (liste) içinde yer alan nesnelerden (sözlüklerden) oluşmalıdır.
 ```json
 [
     {
@@ -75,54 +91,28 @@ python veri_donusturucu.py
 ]
 ```
 
-## Önemli Notlar ve İpuçları
+---
 
-- **Türkçe karakterler için:** CSV çıktısı Excel'de bozuk görünüyorsa, dosya UTF-8 BOM ile kaydedildiği için Excel'de "Veri Al" veya "Metni Sütunlara Dönüştür" ile UTF-8 olarak içe aktarın. En sorunsuz deneyim için doğrudan Excel (XLSX) formatını kullanın.
-- **XML dosyalarında:** Veri etiketi (ör. `<item>`, `<evrak>`) otomatik algılanır. Tüm kayıtlar için tüm alanlar başlık olarak alınır, eksik alanlar boş bırakılır.
-- **JSON dosyalarında:** Tüm kayıtlar aynı anahtarlara sahip olmalı, eksik alanlar otomatik olarak boş bırakılır.
-- **Büyük dosyalar:** Dönüştürme işlemi büyük dosyalarda zaman alabilir. Sabırlı olun ve uygulamayı kapatmayın.
-- **Hata mesajları:** Hatalı dosya veya formatlarda ekranda kırmızı uyarı mesajı görürsünüz.
+## Sorun Giderme ve İpuçları
 
-## Sorun Giderme
+-   **Türkçe Karakter Sorunları:** Eğer CSV dosyasını Excel'de açtığınızda Türkçe karakterler bozuk görünüyorsa, Excel'in "Veri > Metinden/CSV'den" seçeneğini kullanarak dosyayı `UTF-8` kodlamasıyla içe aktarın. En sorunsuz deneyim için doğrudan **Excel (XLSX)** formatını tercih edin.
+-   **"Veri Bulunamadı" Hatası:** Bu hata, XML dosyasında veri kayıtları bulunamadığında veya JSON dosyasının içi boş olduğunda ortaya çıkar. Dosya yapılarınızı kontrol edin.
+-   **Büyük Dosyalar:** Çok büyük dosyaların dönüştürülmesi biraz zaman alabilir. Lütfen işlem tamamlanana kadar bekleyin.
 
-### Yaygın Hatalar ve Çözümleri
-
-- **"Geçersiz XML dosyası":** XML dosyasının yapısını ve encoding'ini kontrol edin.
-- **"Geçersiz JSON dosyası":** JSON dosyasının bir liste içerdiğinden ve geçerli olduğundan emin olun.
-- **"Dosyada veri bulunamadı":** XML'de veri etiketi yoksa veya JSON boşsa bu hata alınır.
-- **"Lütfen kaynak ve hedef dosyayı seçin!":** Her iki dosya da seçilmiş olmalı.
-- **Türkçe karakterler bozuk çıkıyor:** CSV'yi Excel'de açarken UTF-8 ile içe aktarın veya doğrudan Excel formatını kullanın.
-
-## Örnek Kullanım Senaryoları
-
-### Senaryo 1: XML'den CSV'ye
-1. XML dosyası seç → Format otomatik "XML" olur
-2. Hedef format "CSV" seç
-3. CSV dosyası kaydet
-4. Dönüştür
-
-### Senaryo 2: JSON'dan Excel'e
-1. JSON dosyası seç → Format otomatik "JSON" olur
-2. Hedef format "Excel (XLSX)" seç
-3. Excel dosyası kaydet
-4. Dönüştür
-
-### Senaryo 3: Farklı Formatlar
-1. Herhangi bir kaynak dosya seç
-2. Formatları manuel olarak değiştir
-3. Hedef dosya belirle
-4. Dönüştür
+---
 
 ## Gereksinimler
 
-- Python 3.7+
-- pandas
-- openpyxl
-- tkinter (Python ile birlikte gelir)
+-   Python 3.7+
+-   pandas
+-   openpyxl
+-   tkinter (Python standart kütüphanesi)
+
+---
 
 ## Lisans
 
-Bu proje MIT lisansı ile lisanslanmıştır. 
+Bu proje MIT Lisansı ile lisanslanmıştır. Detaylar için `LICENSE` dosyasına bakınız.
 
 ## İletişim
 - ai@iletisim.gov.tr

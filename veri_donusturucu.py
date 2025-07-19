@@ -9,11 +9,16 @@ from typing import List, Dict, Any, Optional
 
 
 class VeriDonusturucu:
+    """
+    XML ve JSON dosyalarını CSV veya Excel formatına dönüştüren bir Tkinter GUI uygulaması.
+    Kullanıcıların kaynak ve hedef dosyaları seçmelerine, formatları belirlemelerine
+    ve dönüşüm işlemini gerçekleştirmelerine olanak tanır.
+    """
     def __init__(self):
-        """Ana uygulama sınıfı başlatıcısı"""
+        """Ana uygulama sınıfı başlatıcısı. Pencereyi ve widget'ları ayarlar."""
         self.root = tk.Tk()
-        self.kaynak_dosya_yolu = ""
-        self.hedef_dosya_yolu = ""
+        self.kaynak_dosya_yolu = ""  # Seçilen kaynak dosyanın tam yolu
+        self.hedef_dosya_yolu = ""   # Kaydedilecek hedef dosyanın tam yolu
         self.setup_pencere()
         self.olustur_widgets()
         
@@ -159,13 +164,14 @@ class VeriDonusturucu:
             self.durum_guncelle("Lütfen kaynak ve hedef dosyayı seçin!", "error")
             return
             
-        # Format kontrolü
+        # Seçilen formatları al
         kaynak_format = self.kaynak_format_var.get()
         hedef_format = self.hedef_format_var.get()
         
         try:
             basarili = False
             
+            # Kaynak ve hedef formata göre uygun fonksiyonu çağır
             if kaynak_format == "XML":
                 if hedef_format == "CSV":
                     basarili = self.xml_to_csv(self.kaynak_dosya_yolu, self.hedef_dosya_yolu)
@@ -177,12 +183,15 @@ class VeriDonusturucu:
                 else:  # Excel
                     basarili = self.json_to_excel(self.kaynak_dosya_yolu, self.hedef_dosya_yolu)
                     
+            # Sonucu kullanıcıya bildir
             if basarili:
                 self.durum_guncelle("Dönüştürme Başarılı!", "success")
             else:
-                self.durum_guncelle("Dönüştürme sırasında hata oluştu!", "error")
+                # Bu kısım genellikle özel hatalar tarafından yakalandığı için nadiren çalışır
+                self.durum_guncelle("Dönüştürme sırasında bilinmeyen bir hata oluştu!", "error")
                 
         except Exception as e:
+            # Dönüşüm sırasında oluşabilecek tüm hataları yakala ve göster
             self.durum_guncelle(f"Hata: {str(e)}", "error")
             
     def durum_guncelle(self, mesaj: str, tip: str):
@@ -203,7 +212,8 @@ class VeriDonusturucu:
             root = tree.getroot()
             veri_listesi = []
 
-            # Dinamik veri etiketi bulma
+            # XML içindeki ana veri kayıtlarını içeren etiketi dinamik olarak bulur.
+            # Örneğin, <evraklar><evrak>...</evrak></evraklar> yapısında 'evrak' etiketini bulur.
             ilk_veri_etiketi = None
             for child in root:
                 if not isinstance(child.tag, str):
@@ -213,14 +223,16 @@ class VeriDonusturucu:
             if not ilk_veri_etiketi:
                 raise ValueError("XML dosyasında veri bulunamadı")
 
-            # Tüm alan adlarını topla
+            # Farklı kayıtlarda farklı alanlar olabileceği için tüm olası alan adlarını toplar.
+            # Bu, CSV/Excel'de tüm sütunların oluşturulmasını sağlar.
             tum_alanlar = set()
             for item in root.findall(f'.//{ilk_veri_etiketi}'):
                 for child in item:
                     tum_alanlar.add(child.tag)
-            tum_alanlar = list(tum_alanlar)
+            tum_alanlar = sorted(list(tum_alanlar)) # Sütunları alfabetik sırala
 
-            # Her kaydı dictionary olarak oluştur, eksik alanları boş bırak
+            # Her bir XML kaydını bir sözlük (dictionary) olarak işler.
+            # Eğer bir kayıtta bir alan eksikse, değeri boş string olarak atanır.
             for item in root.findall(f'.//{ilk_veri_etiketi}'):
                 item_dict = {alan: "" for alan in tum_alanlar}
                 for child in item:
@@ -230,6 +242,7 @@ class VeriDonusturucu:
             if not veri_listesi:
                 raise ValueError("XML dosyasında veri bulunamadı")
 
+            # UTF-8-SIG, Excel'in Türkçe karakterleri doğru açmasını sağlar (BOM ekler)
             with open(hedef_dosya, 'w', newline='', encoding='utf-8-sig') as csvfile:
                 writer = csv.DictWriter(csvfile, fieldnames=tum_alanlar)
                 writer.writeheader()
@@ -247,7 +260,7 @@ class VeriDonusturucu:
             root = tree.getroot()
             veri_listesi = []
 
-            # Dinamik veri etiketi bulma
+            # XML içindeki ana veri kayıtlarını içeren etiketi dinamik olarak bulur.
             ilk_veri_etiketi = None
             for child in root:
                 if not isinstance(child.tag, str):
@@ -257,14 +270,14 @@ class VeriDonusturucu:
             if not ilk_veri_etiketi:
                 raise ValueError("XML dosyasında veri bulunamadı")
 
-            # Tüm alan adlarını topla
+            # Tüm olası alan adlarını toplar
             tum_alanlar = set()
             for item in root.findall(f'.//{ilk_veri_etiketi}'):
                 for child in item:
                     tum_alanlar.add(child.tag)
-            tum_alanlar = list(tum_alanlar)
+            tum_alanlar = sorted(list(tum_alanlar)) # Sütunları alfabetik sırala
 
-            # Her kaydı dictionary olarak oluştur, eksik alanları boş bırak
+            # Her bir XML kaydını bir sözlük (dictionary) olarak işler
             for item in root.findall(f'.//{ilk_veri_etiketi}'):
                 item_dict = {alan: "" for alan in tum_alanlar}
                 for child in item:
@@ -274,8 +287,9 @@ class VeriDonusturucu:
             if not veri_listesi:
                 raise ValueError("XML dosyasında veri bulunamadı")
 
+            # Pandas DataFrame kullanarak veriyi Excel'e yazar
             df = pd.DataFrame(veri_listesi)
-            df = df.reindex(columns=tum_alanlar)
+            df = df.reindex(columns=tum_alanlar) # Sütun sırasını garantile
             df.to_excel(hedef_dosya, index=False)
             return True
         except ET.ParseError:
@@ -286,23 +300,26 @@ class VeriDonusturucu:
     def json_to_csv(self, kaynak_dosya: str, hedef_dosya: str) -> bool:
         """JSON dosyasını CSV formatına dönüştürür (UTF-8 BOM ile)"""
         try:
-            # JSON dosyasını oku
+            # JSON dosyasını 'utf-8' encoding ile oku
             with open(kaynak_dosya, 'r', encoding='utf-8') as jsonfile:
                 veri = json.load(jsonfile)
                 
-            # Veri listesi kontrolü
+            # JSON'un en üst seviyesinin bir liste olup olmadığını kontrol et
             if not isinstance(veri, list):
                 raise ValueError("JSON dosyası bir liste içermelidir")
                 
             if not veri:
                 raise ValueError("JSON dosyasında veri bulunamadı")
                 
-            # İlk dictionary'nin anahtarlarını al
-            fieldnames = list(veri[0].keys())
-            
-            # CSV dosyasına yaz (UTF-8 BOM ile)
+            # Tüm olası alan adlarını topla (farklı objelerde farklı key'ler olabilir)
+            fieldnames = set()
+            for item in veri:
+                fieldnames.update(item.keys())
+            fieldnames = sorted(list(fieldnames))
+
+            # CSV dosyasına yaz (UTF-8-SIG, Excel'de Türkçe karakterler için)
             with open(hedef_dosya, 'w', newline='', encoding='utf-8-sig') as csvfile:
-                writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+                writer = csv.DictWriter(csvfile, fieldnames=fieldnames, extrasaction='ignore')
                 writer.writeheader()
                 writer.writerows(veri)
                 
@@ -315,25 +332,21 @@ class VeriDonusturucu:
     def json_to_excel(self, kaynak_dosya: str, hedef_dosya: str) -> bool:
         """JSON dosyasını Excel formatına dönüştürür"""
         try:
-            # JSON dosyasını oku
-            with open(kaynak_dosya, 'r', encoding='utf-8') as jsonfile:
-                veri = json.load(jsonfile)
-                
-            # Veri listesi kontrolü
-            if not isinstance(veri, list):
-                raise ValueError("JSON dosyası bir liste içermelidir")
-                
-            if not veri:
+            # Pandas, JSON dosyasını doğrudan okuyabilir
+            df = pd.read_json(kaynak_dosya, encoding='utf-8')
+
+            if df.empty:
                 raise ValueError("JSON dosyasında veri bulunamadı")
                 
-            # DataFrame oluştur ve Excel'e yaz
-            df = pd.DataFrame(veri)
+            # DataFrame'i Excel'e yaz, index sütununu dahil etme
             df.to_excel(hedef_dosya, index=False)
             
             return True
             
         except json.JSONDecodeError:
             raise ValueError("Geçersiz JSON dosyası")
+        except ValueError as ve: # Pandas'ın okuma hatalarını yakala
+            raise ValueError(f"JSON okuma hatası: {ve}")
         except Exception as e:
             raise e
             
@@ -343,5 +356,7 @@ class VeriDonusturucu:
 
 
 if __name__ == "__main__":
+    # Bu blok, betik doğrudan çalıştırıldığında uygulamanın başlatılmasını sağlar.
+    # Eğer bu betik başka bir modül tarafından import edilirse, bu kısım çalışmaz.
     app = VeriDonusturucu()
-    app.calistir() 
+    app.calistir()
