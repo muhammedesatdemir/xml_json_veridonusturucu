@@ -112,7 +112,7 @@ Veri, bir dizi (liste) içinde yer alan nesnelerden (sözlüklerden) oluşmalıd
 
 ## Lisans
 
-Bu proje MIT Lisansı ile lisanslanmıştır. Detaylar için `LICENSE` dosyasına bakınız.
+Bu proje MIT Lisansı ile lisanslanmıştır.
 
 ## İletişim
 - ai@iletisim.gov.tr
